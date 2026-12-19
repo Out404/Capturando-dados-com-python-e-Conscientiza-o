@@ -112,3 +112,11 @@ listener.join()
 ```
 
 ## Conscientização para evitar Malwares
+
+Agora como podemos evitar que isso acontece em cenários reais?
+
+1 - Primeiro ter um antivírus atualizado e de uma empresa confiável, ás vezes você baixa um antivírus só que na verdade é um trojan, ou seja cuidado também para adquirir antvírus!
+
+2 - Monitoramento de programas e aplicações na máquina que demonstram qualquer tipo de atividade diferente, algo também associado aos antivírus.
+
+3 - Vai rodar alguma coisa? faça em ambiente sandbox, para ver o que acontece, numa máquina virtual, para testar o programa.
